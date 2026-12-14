@@ -89,7 +89,7 @@ impl Database {
                     option_a, option_b, option_c, option_d, option_e
              FROM questions
              WHERE package_id = ?1
-             ORDER BY question_number ASC",
+             ORDER BY RANDOM()",
         )?;
 
         let questions = stmt
@@ -463,5 +463,25 @@ mod tests {
             .expect("query failed")
             .expect("package missing");
         assert_eq!(first.1.len() as i64, first.0.question_count);
+    }
+
+    #[test]
+    fn shuffles_question_order_across_sessions() {
+        let db = Database::open(Path::new("data/cpns.db")).expect("failed to open data/cpns.db");
+        let run1 = db
+            .get_package_questions_by_slug("simulasi-skd-2024-paket-1")
+            .expect("query 1 failed")
+            .expect("package missing")
+            .1;
+        let run2 = db
+            .get_package_questions_by_slug("simulasi-skd-2024-paket-1")
+            .expect("query 2 failed")
+            .expect("package missing")
+            .1;
+
+        let ids1: Vec<i64> = run1.iter().map(|q| q.id).collect();
+        let ids2: Vec<i64> = run2.iter().map(|q| q.id).collect();
+        assert_eq!(ids1.len(), ids2.len());
+        assert_ne!(ids1, ids2, "urutan soal seharusnya teracak di tiap sesi");
     }
 }
