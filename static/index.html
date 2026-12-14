@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar CPNS SKD — Dashboard CAT &amp; Pembahasan</title>
+  <link rel="stylesheet" href="/styles/app.css?v=20261214">
+</head>
+<body>
+  <header class="menubar">
+    <div class="menubar-left">
+      <button type="button" class="menubar-brand" id="navBrandBtn" aria-label="Dashboard Belajar CPNS">
+        <span class="brand-emblem">SKD</span>
+        <span>Belajar CPNS</span>
+      </button>
+      <nav aria-label="Menu utama" style="display: flex; align-items: center; gap: 0.25rem;">
+        <button type="button" class="menubar-item is-active" id="navDashboardBtn">Dashboard</button>
+        <button type="button" class="menubar-item" id="navBankBtn">Bank Soal</button>
+        <button type="button" class="menubar-item" id="navHistoryBtn">Riwayat</button>
+      </nav>
+    </div>
+
+    <div class="menubar-right">
+      <span class="menubar-status-pill" id="menubarStatusPill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Passing Grade: 65 · 80 · 166</span>
+      </span>
+      <span class="menubar-clock tabular-nums" id="menubarClock">--:--</span>
+    </div>
+  </header>
+
+  <main id="appRoot" aria-live="polite">
+    <div class="page-shell">
+      <div class="empty-state">Memuat dashboard Belajar CPNS...</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-emblem">SKD</div>
+    <nav class="footer-nav" aria-label="Navigasi footer">
+      <span>&copy; 2026 Belajar CPNS</span>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <button type="button" class="footer-link-btn" data-footer-nav="dashboard">Dashboard</button>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <button type="button" class="footer-link-btn" data-footer-nav="bank">Bank Soal</button>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <button type="button" class="footer-link-btn" data-footer-nav="history">Riwayat Pengerjaan</button>
+    </nav>
+    <p style="max-width: 44rem; margin: 0 auto; color: var(--text-muted); font-size: 0.74rem;">
+      Aplikasi latihan SKD CPNS lokal berbasis Rust &amp; SQLite. Seluruh skor, riwayat pengerjaan, dan pembahasan tersimpan aman di perangkat Anda.
+    </p>
+  </footer>
+
+  <div id="modalContainer"></div>
+  <div id="toastContainer" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js?v=20261214"></script>
+</body>
+</html>

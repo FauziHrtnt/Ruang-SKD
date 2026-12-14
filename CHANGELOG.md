@@ -1,0 +1,34 @@
+# Changelog
+
+Semua perubahan pada proyek **Belajar CPNS SKD** dicatat secara terstruktur pada tabel di bawah ini.
+
+| Tanggal | File yang Diubah | Jenis Tindakan | Ringkasan Modifikasi | Sub-Agent Pelaksana |
+| --- | --- | --- | --- | --- |
+| 2026-12-03 | `DESIGN.md` | Ditambahkan | Kontrak desain antarmuka Light/Dark mode, tipografi `Plus Jakarta Sans` & `JetBrains Mono`, serta palet warna kategori `SIMULASI`, `TWK`, `TIU`, `TKP` | UI/UX Analyst |
+| 2026-12-03 | `scripts/extract_questions.py` | Ditambahkan | Skrip ekstraksi soal, pilihan A–E, wacana bacaan, kunci jawaban, bobot TKP (1–5), dan pembahasan dari arsip PDF `02. Data` ke SQLite (`25` paket, `1.837` soal) | Data Engineer |
+| 2026-12-03 | `data/cpns.db` | Dihasilkan | Database SQLite berisi tabel `packages`, `questions`, `attempts`, dan `attempt_answers` dari hasil ekstraksi data PDF asli | Data Engineer |
+| 2026-12-03 | `Cargo.toml` | Ditambahkan | Konfigurasi proyek Rust (`axum`, `tokio`, `rusqlite` bundled, `serde`, `serde_json`, `chrono`, `tower-http`) | Backend Developer |
+| 2026-12-03 | `src/models.rs` | Ditambahkan | Definisi DTO publik/internal dan tipe request/response API dengan pemisahan kunci jawaban pada endpoint daftar soal | Backend Developer |
+| 2026-12-03 | `src/scoring.rs` | Ditambahkan | Logika penilaian SKD CPNS (TWK/TIU +5/0, TKP berbobot 1–5), evaluasi Passing Grade, serta unit test skoring | Backend Developer |
+| 2026-12-03 | `src/db.rs` | Ditambahkan | Lapisan akses SQLite terparameterisasi untuk katalog paket, soal, penyimpanan riwayat pengerjaan, statistik, dan test integrasi DB | Backend Developer |
+| 2026-12-03 | `src/routes.rs` | Ditambahkan | Handler REST API (`/api/health`, `/api/stats`, `/api/packages`, `/api/packages/:slug/questions`, `/api/questions/:id/check`, `/api/attempts`) beserta validasi input server-side | Backend Developer |
+| 2026-12-03 | `src/main.rs` | Ditambahkan | Server web Axum, penyajian berkas statis SPA, header keamanan (`CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`), serta HTTP end-to-end test | Backend Developer |
+| 2026-12-03 | `static/index.html` | Ditambahkan | Dokumen utama SPA dengan kepatuhan penuh terhadap `script-src 'self'` (tanpa inline script maupun event handler inline) | Frontend & Slicing |
+| 2026-12-03 | `static/styles/app.css` | Ditambahkan | Stylesheet modular berbasis token `DESIGN.md`, ikon kartu folder 3D kategori SKD, workspace CAT, pembahasan, dan responsif mobile | Frontend & Slicing |
+| 2026-12-03 | `static/js/api.js` | Ditambahkan | Klien API fetch terpusat untuk komunikasi dengan backend Rust | Frontend & Slicing |
+| 2026-12-03 | `static/js/components/atoms.js` | Ditambahkan | Komponen atomik UI, formatter durasi/tanggal, badge kategori/PG, ikon folder 3D, dan escaping HTML anti-XSS | Frontend & Slicing |
+| 2026-12-03 | `static/js/components/molecules.js` | Ditambahkan | Komponen kartu paket folder, panel soal & opsi jawaban, kotak pembahasan beserta bobot TKP, navigator nomor soal, dan baris riwayat | Frontend & Slicing |
+| 2026-12-03 | `static/js/components/organisms.js` | Ditambahkan | Tampilan lengkap Katalog, Workspace Simulasi CAT/Mode Belajar, Ringkasan Skor & Pembahasan, Riwayat Pengerjaan, dan Modal Konfirmasi | Frontend & Slicing |
+| 2026-12-03 | `static/js/app.js` | Ditambahkan | Pengendali state aplikasi, router tampilan, pewaktu hitung mundur CAT, pintasan papan ketik, tema Light/Dark, dan event delegation | Frontend & Slicing |
+| 2026-12-03 | `CHANGELOG.md` | Ditambahkan | Dokumentasi kronologis seluruh perubahan dan pembuatan berkas aplikasi | QA & Compliance |
+| 2026-12-03 | `DESIGN.md` | Diperbarui | Penyesuaian penuh kontrak desain ke tema Onlook (`#050507`, glass panel, aksen `#007AFF` & `#FF2D55`, tipografi sistem) | UI/UX Analyst |
+| 2026-12-03 | `static/styles/app.css` | Diperbarui | Redesign total tema dark glass Onlook di seluruh web (Menu Bar, Hero Window, Floating Dock, Triad, Activity & Privacy Shield, Catalog, Workspace CAT, Pembahasan, FAQ, Footer) | Frontend & Slicing |
+| 2026-12-03 | `static/index.html` | Diperbarui | Tata letak macOS translucent menubar + footer Onlook tanpa inline script | Frontend & Slicing |
+| 2026-12-03 | `static/js/components/atoms.js`, `molecules.js`, `organisms.js`, `app.js` | Diperbarui | Implementasi dashboard interaktif ala Onlook (window toggle Grid/Detail, Floating Dock, Log Aktivitas terbaru, Privacy Shield, FAQ Accordion, jam real-time) terhubung ke data asli SQLite | Frontend & Slicing |
+| 2026-12-03 | `DESIGN.md`, `static/index.html`, `static/styles/app.css`, `static/js/*` | Diperbarui | Konversi penuh ke mode terang saja, pengembalian ikon folder 3D biru (`#2563eb`/`#1d4ed8`) pada kartu paket, serta pengetatan radius sudut presisi (`6px–10px`) | UI/UX & Frontend |
+| 2026-12-14 | `scripts/extract_questions.py`, `data/cpns.db` | Diperbaiki | Koreksi 19 kunci jawaban TIU Simulasi SKD 2024 (termasuk Paket 1 No. 36 `36/9 = 4` ke opsi `C`) akibat salah ketik kunci pada PDF sumber, beserta rekalkulasi bobot poin & riwayat terkait | Data Engineer |
+| 2026-12-14 | `scripts/extract_questions.py`, `data/cpns.db` | Diperbaiki | Koreksi kunci jawaban dan pembahasan 4 soal deret huruf kembar-dua (termasuk Paket 1 No. 37 `K, L, L, M, N, N, O, P, P -> Q dan R` opsi `B`), beserta rekalkulasi skor riwayat | Data Engineer |
+| 2026-12-14 | `scripts/enhance_math.py`, `src/models.rs`, `src/db.rs`, `src/routes.rs`, `static/js/components/mathDiagrams.js`, `molecules.js`, `app.css` | Ditambahkan & Diperbarui | Peningkatan 375 soal matematika & deret dengan format perhitungan terstruktur langkah demi langkah, koreksi kunci & typo PDF (`250C -> 25°C`, Soal 42, HOTS Aritmetika), serta perender ilustrasi diagram SVG interaktif di kotak Pembahasan | Full-Stack |
+| 2026-12-14 | `scripts/enhance_math.py`, `data/cpns.db` | Diperbarui | Peningkatan cakupan ilustrasi pemecahan masalah ke seluruh 404 soal matematika & deret TIU (termasuk perbandingan jumlah siswa kelas, rata-rata gabungan, KPK, kecepatan susul, bruto-tara-netto, dan substitusi), menghilangkan seluruh fallback generik | Data Engineer |
+| 2026-12-14 | `src/main.rs`, `static/index.html`, `static/js/components/mathDiagrams.js`, `scripts/enhance_math.py` | Diperbaiki | Menambahkan header `Cache-Control: no-store` & cache-busting `?v=20261214` agar browser tidak menyimpan modul JS lama, serta menambahkan diagram SVG garis bilangan (`number_line`) & langkah bernomor rapi untuk soal pertidaksamaan | Full-Stack |
+| 2026-12-14 | `src/main.rs`, `ruang-skd.exe`, `Mulai Ruang-SKD.cmd`, `README.md`, `.gitignore` | Ditambahkan & Diperbarui | Pembuatan executable rilis mandiri `ruang-skd.exe` dengan resolusi path portabel, launcher sekali klik `Mulai Ruang-SKD.cmd` yang membuka browser otomatis, panduan ramah pengguna awam di `README.md`, dan `.gitignore` untuk GitHub | Release & Docs |

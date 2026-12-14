@@ -1,0 +1,21 @@
+# Rust build output
+/target/
+
+# SQLite transient WAL/SHM journal files
+*.db-wal
+*.db-shm
+
+# Local raw reference archives & agent governance folders
+/00. Agent AI/
+/01. Referensi/
+/02. Data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
