@@ -60,3 +60,11 @@ cargo run
 cargo build --release
 Copy-Item -Force target\release\belajar-cpns.exe .\ruang-skd.exe
 ```
+
+---
+
+## Hak Cipta & Lisensi
+
+Copyright © 2026 **Fauzi Hartanto**.  
+Kode sumber aplikasi ini dilisensikan di bawah **MIT License** — lihat berkas [LICENSE](LICENSE) untuk detail lengkap.
+
